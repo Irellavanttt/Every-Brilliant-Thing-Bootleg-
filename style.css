@@ -27,14 +27,15 @@
     box-sizing: border-box
 }
 
-html,
-body {
-    height: 100%
+html {
+    min-height: 100%
 }
 
 body {
     margin: 0;
-    overflow: hidden;
+    position: relative;
+    min-width: 100%;
+    min-height: 100vh;
     background: var(--bg);
     color: var(--ink);
     font-family: Georgia, "Times New Roman", serif;
@@ -46,7 +47,7 @@ body {
 
 header {
     padding: 20px 20px 8px;
-    max-width: 900px
+    width: min(100vw, 900px)
 }
 
 h1 {
@@ -67,6 +68,7 @@ header p {
     gap: 8px;
     flex-wrap: wrap;
     padding: 12px 20px 8px;
+    width: min(100vw, 760px);
     align-items: flex-start;
     position: relative;
     z-index: 5
@@ -122,6 +124,7 @@ header p {
 
 #status {
     padding: 0 20px;
+    width: min(100vw, 760px);
     color: var(--muted);
     font: 13px system-ui, sans-serif;
     min-height: 20px;
@@ -131,7 +134,7 @@ header p {
 
 /* The wall covers the whole screen; notes can go anywhere, including over the posting box */
 #wall {
-    position: fixed;
+    position: absolute;
     inset: 0;
     z-index: 50;
     pointer-events: none;
@@ -220,4 +223,13 @@ header p {
     text-align: center;
     color: var(--muted);
     font: 14px system-ui, sans-serif
+}
+
+/* Phones and small screens: the board is bigger than the screen, so scroll in any direction.
+   Touching empty space scrolls the page; touching a note drags it. */
+@media (max-width: 900px) {
+    body {
+        min-width: 1200px;
+        min-height: 1000px
+    }
 }
