@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Every-Brilliant-Thing-Bootleg</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="intro" role="button" tabindex="0" aria-label="Click anywhere to enter the wall">
+  <div class="big">
+   I started the list after her first attempt. A list of every brilliant thing.
+    <small>"If you live a long life and you get to the end of it without ever once feeling crushingly depressed, then you probably haven’t been paying attention.”</small>
+  </div>
+  <div class="hint">Click anywhere to continue</div>
+</div>
+
+<header>
+  <h1>The List</h1>
+  <p>Whatever makes you feel as if the world is brillaint, playful, joyous. These things are what matter in life. From any stage its what makes this world brilliant.</p>
+</header>
+
+<div class="compose">
+  <textarea id="text" maxlength="140" placeholder="type here" aria-label="Your note"></textarea>
+  <div class="colors" id="colors" role="group" aria-label="Note colour"></div>
+  <button class="post" id="post" disabled>Post note</button>
+</div>
+<div id="status" aria-live="polite">Connecting…</div>
+
+<!-- The wall is one shared playhtml element. Its data holds the list of notes;
+     each note is a can-move element, so dragging syncs live for everyone. -->
+<div id="wall"></div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

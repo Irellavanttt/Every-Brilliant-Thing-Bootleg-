@@ -1,0 +1,223 @@
+:root {
+    --bg: #f4efe6;
+    --ink: #2b2622;
+    --muted: #6f655b;
+    --card: #fffdf8;
+    --line: #d9cfbf;
+    --accent: #e2572b;
+    --n0: #ffe66d;
+    --n1: #ff9ecb;
+    --n2: #9be7ff;
+    --n3: #b8f2a0;
+    --noteink: #2b2622;
+}
+
+@media (prefers-color-scheme:dark) {
+    :root {
+        --bg: #1d1a17;
+        --ink: #f1eadf;
+        --muted: #a79d90;
+        --card: #2a2622;
+        --line: #4a423a;
+        --accent: #ff7a4d;
+    }
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 26px 26px;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+header {
+    padding: 20px 20px 8px;
+    max-width: 900px
+}
+
+h1 {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 5vw, 40px);
+    letter-spacing: -.01em
+}
+
+header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.5
+}
+
+.compose {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px 20px 8px;
+    align-items: flex-start;
+    position: relative;
+    z-index: 5
+}
+
+.compose textarea {
+    flex: 1 1 260px;
+    min-height: 64px;
+    max-width: 520px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--ink);
+    font: 16px/1.4 Georgia, serif;
+    resize: vertical
+}
+
+.colors {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding-top: 6px
+}
+
+.colors button {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    padding: 0
+}
+
+.colors button[aria-pressed="true"] {
+    border-color: var(--ink)
+}
+
+.post {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font: 600 16px system-ui, sans-serif;
+    cursor: pointer
+}
+
+.post:disabled {
+    opacity: .5;
+    cursor: default
+}
+
+#status {
+    padding: 0 20px;
+    color: var(--muted);
+    font: 13px system-ui, sans-serif;
+    min-height: 20px;
+    position: relative;
+    z-index: 5
+}
+
+/* The wall covers the whole screen; notes can go anywhere, including over the posting box */
+#wall {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    overflow: hidden
+}
+
+.note {
+    position: absolute;
+    width: 180px;
+    min-height: 150px;
+    padding: 16px 14px 14px;
+    color: var(--noteink);
+    font: 18px/1.35 Georgia, serif;
+    box-shadow: 2px 6px 12px rgba(0, 0, 0, .25);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    pointer-events: auto;
+    overflow-wrap: anywhere
+}
+
+.note::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 44px;
+    height: 14px;
+    margin-left: -22px;
+    background: rgba(255, 255, 255, .45)
+}
+
+/* opening note */
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px))
+}
+
+#intro.gone {
+    display: none
+}
+
+.big {
+    max-width: 460px;
+    width: 100%;
+    background: var(--n0);
+    color: var(--noteink);
+    padding: 36px 30px 30px;
+    box-shadow: 4px 14px 30px rgba(0, 0, 0, .3);
+    transform: rotate(-1.5deg);
+    position: relative;
+    font-size: 21px;
+    line-height: 1.5
+}
+
+.big::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 80px;
+    height: 22px;
+    margin-left: -40px;
+    background: rgba(255, 255, 255, .5)
+}
+
+.big small {
+    display: block;
+    margin-top: 18px;
+    font: italic 15px Georgia, serif;
+    opacity: .75
+}
+
+.hint {
+    position: absolute;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: var(--muted);
+    font: 14px system-ui, sans-serif
+}
